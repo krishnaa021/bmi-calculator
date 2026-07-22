@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1 class="card__title">BMI Calculator</h1>
+    <p class="card__subtitle">Enter your height and weight to check your BMI</p>
+
+    <form id="bmi-form" class="form" novalidate>
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" name="height" placeholder="e.g. 170" inputmode="decimal" min="0" step="0.1" />
+        <span class="field__error" id="height-error" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" name="weight" placeholder="e.g. 65" inputmode="decimal" min="0" step="0.1" />
+        <span class="field__error" id="weight-error" aria-live="polite"></span>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary">Calculate</button>
+        <button type="button" class="btn btn--ghost" id="reset-btn">Reset</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <p class="result__label">Your BMI</p>
+      <p class="result__value" id="bmi-value">0.00</p>
+      <span class="result__badge" id="bmi-category">Category</span>
+
+      <div class="spectrum" aria-hidden="true">
+        <div class="spectrum__track">
+          <span class="spectrum__segment spectrum__segment--under"></span>
+          <span class="spectrum__segment spectrum__segment--normal"></span>
+          <span class="spectrum__segment spectrum__segment--over"></span>
+          <span class="spectrum__segment spectrum__segment--obese"></span>
+          <span class="spectrum__marker" id="spectrum-marker"></span>
+        </div>
+        <div class="spectrum__labels">
+          <span>18.5</span>
+          <span>25</span>
+          <span>30</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
